@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Remote Jobs Directory — Work From Anywhere Jobs</title>
+<meta name="description" content="Browse real remote jobs in engineering, design, product, marketing, data and support. Search by role, location and category — apply directly on the employer's listing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --bg2:#f3f7f4; --surface:#ffffff; --surface2:#eef4f0;
+  --ink:#12211b; --muted:#5a6d63; --line:#dce7df;
+  --accent:#0e7a5f; --accent-ink:#ffffff; --accent-soft:#e0f2ea;
+  --amber:#b45309; --amber-soft:#fef3c7;
+  --chip:#eef4f0;
+  --shadow:0 1px 2px rgba(18,33,27,.06),0 8px 24px rgba(18,33,27,.06);
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0b1210; --bg2:#0f1a15; --surface:#131f1a; --surface2:#1a2b23;
+    --ink:#e7f1ec; --muted:#9db3a8; --line:#24382f;
+    --accent:#2fbf8f; --accent-ink:#06231a; --accent-soft:#16382c;
+    --amber:#f5b04c; --amber-soft:#3a2c12;
+    --chip:#1a2b23;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Public Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,[role="button"],select,input{font:inherit}
+button,select{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* Hero */
+.hero{background:var(--bg2);border-bottom:1px solid var(--line);padding:36px 0 28px}
+.hero-top{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.logo-mark{width:40px;height:40px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;font-size:19px;flex:none}
+.logo-name{font-weight:800;letter-spacing:-.02em;font-size:18px;line-height:1}
+.logo-sub{font-size:12.5px;color:var(--muted);margin-top:3px}
+.hero h1{font-family:"Newsreader",Georgia,serif;font-size:clamp(32px,5.2vw,52px);line-height:1.02;letter-spacing:-.02em;margin:6px 0 12px;max-width:820px;font-weight:700}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{font-size:17px;color:var(--muted);max-width:680px;margin:0 0 22px}
+.searchbox{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:8px;display:flex;gap:8px;box-shadow:var(--shadow);max-width:820px}
+.searchbox input{flex:1;border:0;background:transparent;padding:12px 12px;font-size:16px;color:var(--ink);min-width:0;min-height:48px}
+.searchbox input::placeholder{color:var(--muted)}
+.searchbox input:focus{outline:none}
+.searchbox button{background:var(--accent);color:var(--accent-ink);border:0;border-radius:11px;padding:0 22px;font-weight:700;min-height:48px;min-width:110px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.quick span{font-size:13px;color:var(--muted);padding-top:6px}
+.quick button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:36px;font-size:13.5px;font-weight:600}
+.quick button:hover{border-color:var(--accent);color:var(--accent)}
+.stats{display:flex;flex-wrap:wrap;gap:0;margin-top:26px;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden;max-width:820px}
+.stat{flex:1 1 140px;padding:14px 16px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-size:22px;letter-spacing:-.02em;line-height:1}
+.stat small{color:var(--muted);font-size:12.5px}
+
+/* Filters */
+.filters{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:14px 0}
+.filters-inner{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pills{display:flex;flex-wrap:wrap;gap:8px;flex:1}
+.pill{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:9px 15px;min-height:40px;font-weight:600;font-size:14px;color:var(--ink)}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.selects{display:flex;gap:8px;flex-wrap:wrap}
+.selects select{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:9px 12px;min-height:40px;font-weight:600;font-size:14px;max-width:200px}
+.countline{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0 6px;flex-wrap:wrap}
+.countline h2{font-family:"Newsreader",Georgia,serif;font-size:26px;margin:0;letter-spacing:-.01em}
+.countline p{margin:0;color:var(--muted);font-size:14px}
+
+/* Job grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:10px 0 8px}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.searchbox{flex-direction:column}.searchbox button{width:100%}.stat{flex:1 1 45%}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+.card:hover{border-color:var(--accent)}
+.card-head{display:flex;gap:12px;align-items:flex-start}
+.avatar{width:46px;height:46px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:17px;color:#fff;flex:none;letter-spacing:-.02em}
+.card h3{margin:0;font-size:16.5px;line-height:1.3;letter-spacing:-.01em}
+.company{font-size:13.5px;color:var(--muted);font-weight:600;margin-top:2px}
+.save{margin-left:auto;border:1px solid var(--line);background:var(--surface);width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:17px;flex:none;color:var(--muted)}
+.save[aria-pressed="true"]{background:var(--amber-soft);border-color:var(--amber);color:var(--amber)}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;font-weight:700;padding:5px 9px;border-radius:999px;background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.tag.loc{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+.tag.sal{background:var(--amber-soft);border-color:transparent;color:var(--amber)}
+.desc{font-size:14px;color:var(--muted);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:6px;border-top:1px dashed var(--line)}
+.posted{font-size:12.5px;color:var(--muted)}
+.apply{background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;font-size:14px;padding:10px 16px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center}
+.apply:hover{filter:brightness(1.05)}
+.empty{border:1.5px dashed var(--line);border-radius:16px;padding:36px 20px;text-align:center;color:var(--muted);grid-column:1/-1}
+.empty b{color:var(--ink);display:block;font-size:17px;margin-bottom:6px}
+.empty button{margin-top:12px;border:1px solid var(--line);background:var(--surface);padding:10px 16px;border-radius:10px;font-weight:700;min-height:40px}
+
+/* Sections */
+.section{padding:34px 0 8px}
+.section h2{font-family:"Newsreader",Georgia,serif;font-size:28px;margin:0 0 6px;letter-spacing:-.01em}
+.section .sub{color:var(--muted);margin:0 0 18px;max-width:700px}
+.boards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:960px){.boards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.boards{grid-template-columns:1fr}}
+.board{border:1px solid var(--line);border-radius:var(--radius);padding:18px;background:var(--surface)}
+.board h3{margin:0 0 6px;font-size:16px}
+.board p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.board a{font-weight:700;color:var(--accent);text-decoration:none;font-size:14px;display:inline-flex;min-height:36px;align-items:center}
+.companies{display:flex;flex-wrap:wrap;gap:10px}
+.comp{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;min-width:170px;flex:1 1 170px}
+.comp b{display:block;font-size:15px}
+.comp span{font-size:13px;color:var(--muted)}
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:820px){.tips{grid-template-columns:1fr}}
+.tip{border-radius:var(--radius);padding:18px;background:var(--bg2);border:1px solid var(--line)}
+.tip b{display:block;margin-bottom:6px;font-size:15px}
+.tip p{margin:0;color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 34px;color:var(--muted);font-size:13.5px}
+footer a{color:var(--accent);font-weight:600}
+.note{background:var(--amber-soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--ink);margin-top:16px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="logo-mark" aria-hidden="true">⌂</div>
+      <div>
+        <div class="logo-name">Remote Jobs Directory</div>
+        <div class="logo-sub">Work from anywhere · Apply via the listing on Remotive</div>
+      </div>
+    </div>
+    <h1>Find a remote job you can do <em>from anywhere.</em></h1>
+    <p class="lead">Real remote openings in engineering, design, product, marketing, data and support — checked on 29 Nov 2026. No need to search ten sites: pick a role here and go straight to its listing to apply.</p>
+
+    <form class="searchbox" id="searchForm" role="search">
+      <input id="q" type="search" placeholder="Search by role, company or skill — try “designer”, “React”, “support”…" aria-label="Search jobs" autocomplete="off">
+      <button type="submit">Search jobs</button>
+    </form>
+    <div class="quick" aria-label="Popular searches">
+      <span>Popular:</span>
+      <button type="button" data-q="Software Engineer">Software Engineer</button>
+      <button type="button" data-q="Product Designer">Product Designer</button>
+      <button type="button" data-q="Data Analyst">Data Analyst</button>
+      <button type="button" data-q="Marketing">Marketing</button>
+      <button type="button" data-q="Customer Support">Customer Support</button>
+      <button type="button" data-q="Worldwide">Worldwide</button>
+    </div>
+
+    <div class="stats" aria-label="Directory at a glance">
+      <div class="stat"><b id="statJobs">35</b><small>Live listings in this directory</small></div>
+      <div class="stat"><b>6</b><small>Categories</small></div>
+      <div class="stat"><b>10</b><small>Worldwide — no location limit</small></div>
+      <div class="stat"><b>Free</b><small>To browse &amp; apply — never pay to apply</small></div>
+    </div>
+  </div>
+</header>
+
+<div class="filters">
+  <div class="wrap filters-inner">
+    <div class="pills" id="catPills" role="group" aria-label="Filter by category"></div>
+    <div class="selects">
+      <label class="sr" for="locSel" style="position:absolute;left:-9999px">Location</label>
+      <select id="locSel" aria-label="Filter by location">
+        <option value="all">All locations</option>
+        <option value="Worldwide">🌍 Worldwide</option>
+        <option value="India">India</option>
+        <option value="USA">USA</option>
+        <option value="Europe">Europe / LATAM / Asia</option>
+      </select>
+      <label class="sr" for="sortSel" style="position:absolute;left:-9999px">Sort</label>
+      <select id="sortSel" aria-label="Sort jobs">
+        <option value="new">Newest first</option>
+        <option value="az">Company A–Z</option>
+      </select>
+      <select id="savedSel" aria-label="Show saved">
+        <option value="all">All jobs</option>
+        <option value="saved">★ Saved only</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="countline">
+    <h2 id="resultTitle">All remote jobs</h2>
+    <p id="resultCount" aria-live="polite"></p>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="note"><strong>How applying works:</strong> “Apply” opens the full listing on Remotive, which links onward to the employer. Always check the location tag on the listing itself before you apply — “Worldwide” means no country limit, others hire only in the region shown. Listings in this snapshot were published 6–28 Nov 2026 and can close at any time.</div>
+
+  <section class="section" aria-labelledby="boards-h">
+    <h2 id="boards-h">More places to find remote work</h2>
+    <p class="sub">This directory curates from Remotive. For even more listings, these boards are the ones remote workers check daily — most are free to browse; FlexJobs requires a paid membership.</p>
+    <div class="boards">
+      <article class="board">
+        <h3>Remotive</h3>
+        <p>Hand-curated remote tech jobs with a strong community. Every listing in this directory comes from here, with location restrictions clearly labelled.</p>
+        <a href="https://remotive.com/remote/jobs/software-development/senior-software-engineer-6718057" target="_blank" rel="noopener">See a live listing →</a>
+      </article>
+      <article class="board">
+        <h3>We Work Remotely</h3>
+        <p>One of the oldest and largest remote-only boards — programming, design, product, marketing and support. Employers pay to post, browsing is free.</p>
+        <a href="https://weworkremotely.com/remote-jobs/search?term=designer" target="_blank" rel="noopener">Browse design jobs →</a>
+      </article>
+      <article class="board">
+        <h3>Himalayas</h3>
+        <p>100,000+ remote jobs with filters for timezone, salary and seniority, plus a free application tracker and AI resume tools.</p>
+        <a href="https://Himalayas.app/docs/what-is-himalayas" target="_blank" rel="noopener">How Himalayas works →</a>
+      </article>
+      <article class="board">
+        <h3>Remote OK</h3>
+        <p>Tech-heavy remote board founded in 2015. Free to browse, salary shown on many listings, with a paid Premium tier for early access.</p>
+        <a href="https://www.digitalnomad.gg/guides/top-remote-job-boards" target="_blank" rel="noopener">Compare top boards →</a>
+      </article>
+      <article class="board">
+        <h3>Jobspresso</h3>
+        <p>Smaller, curated selection of high-quality remote jobs across most fields, with location and pay shown up front.</p>
+        <a href="https://jobspresso.co/guides/best-remote-job-sites/" target="_blank" rel="noopener">Best remote sites guide →</a>
+      </article>
+      <article class="board">
+        <h3>Working Nomads &amp; FlexJobs</h3>
+        <p>Working Nomads focuses on genuinely nomad-friendly, anywhere roles. FlexJobs hand-screens every listing but needs a paid membership.</p>
+        <a href="https://www.digitalnomad.gg/guides/top-remote-job-boards" target="_blank" rel="noopener">See the full comparison →</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="comp-h">
+    <h2 id="comp-h">Remote-first companies worth watching</h2>
+    <p class="sub">These companies were built remote-first — no head office to return to. Even when a role isn’t listed here today, their careers pages are worth checking weekly.</p>
+    <div class="companies">
+      <div class="comp"><b>GitLab</b><span>DevSecOps platform · 65+ countries · Engineering, Product, Sales</span></div>
+      <div class="comp"><b>Automattic</b><span>WordPress.com, WooCommerce, Tumblr · 81+ countries · Support, Design, Engineering</span></div>
+      <div class="comp"><b>Zapier</b><span>Workflow automation · Worldwide · Engineering, Support, Marketing</span></div>
+      <div class="comp"><b>Buffer</b><span>Social media tools · Worldwide · Content, Product, Customer Care</span></div>
+      <div class="comp"><b>Doist</b><span>Todoist &amp; Twist · Worldwide, async since 2011 · Design, Mobile, Growth</span></div>
+      <div class="comp"><b>DuckDuckGo</b><span>Privacy search · 20+ countries · Privacy, Search, DevOps</span></div>
+    </div>
+    <p style="margin-top:12px;font-size:14px;color:var(--muted)">Sources: <a href="https://www.lets-code.co.in/blogs/top-100-remote-hiring-companies-worldwide-in-2026/" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">Top 100 remote hiring companies 2026</a> · <a href="https://www.outsite.co/blog/remote-companies-hiring" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">150 remote companies hiring</a> — checked Nov 2026.</p>
+  </section>
+
+  <section class="section" aria-labelledby="tips-h">
+    <h2 id="tips-h">Apply safely, apply well</h2>
+    <p class="sub">Three rules that save remote job-seekers the most time — and money.</p>
+    <div class="tips">
+      <div class="tip"><b>Never pay to apply</b><p>A real employer never charges you a fee, “training cost” or deposit. If a listing asks for money, it’s a scam — Remotive flags this on every listing.</p></div>
+      <div class="tip"><b>Check the location tag first</b><p>“Remote” doesn’t always mean “from anywhere”. Many roles are remote only inside one country for tax and payroll reasons. The tag on each card here is the listing’s own restriction.</p></div>
+      <div class="tip"><b>Apply early, tailor once</b><p>Remote listings close fast and get hundreds of applications. Apply within 24–48 hours, and tailor your CV to the exact skills named in the listing instead of sending the same file everywhere.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0 0 6px"><strong style="color:var(--ink)">Remote Jobs Directory</strong> — a curated snapshot checked on <time datetime="2026-11-29">29 November 2026</time>. Job details, salaries and availability are from the original listings on Remotive and can change or close without notice; confirm everything on the listing page before applying.</p>
+    <p style="margin:0">Saved (★) jobs are kept only in this tab while you browse — nothing is stored or sent anywhere.</p>
+  </div>
+</footer>
+
+<script>
+var JOBS = [
+ // Engineering
+ {t:"Senior Software Engineer",c:"Availity",cat:"Engineering",loc:"India",locKey:"India",sal:"Not disclosed",type:"Full-time",date:"2026-11-25",d:"Senior individual contributor leading design and delivery of complex, production-grade systems across multiple components. 5+ years building and operating production systems. Remote-first, camera-first culture.",url:"https://remotive.com/remote/jobs/software-development/senior-software-engineer-6718057",tags:["Backend","Systems","Senior"]},
+ {t:"Senior Software Engineer",c:"Firstsource",cat:"Engineering",loc:"India",locKey:"India",sal:"Not disclosed",type:"Full-time",date:"2026-11-18",d:"Senior .NET Full Stack Developer building and maintaining enterprise-grade web applications with modern Microsoft technologies, working independently in a remote setup.",url:"https://remotive.com/remote/jobs/software-development/senior-software-engineer-6643695",tags:[".NET","Full Stack","C#"]},
+ {t:"Senior Software Engineer",c:"AgileEngine",cat:"Engineering",loc:"India",locKey:"India",sal:"Not disclosed",type:"Contract · 6 months",date:"2026-11-18",d:"Own infrastructure-as-code and deployment pipelines while building backend services for a large-scale identity and entitlement platform. Remote work with competitive INR compensation.",url:"https://remotive.com/remote/jobs/software-development/senior-software-engineer-6645582",tags:["Backend","DevOps","IaC"]},
+ {t:"Staff Software Engineer",c:"CertifyOS",cat:"Engineering",loc:"India",locKey:"India",sal:"Not disclosed",type:"Full-time",date:"2026-11-23",d:"Shape the technical direction of the platform and solve problems spanning multiple services and teams at a health-tech company modernising provider data.",url:"https://remotive.com/remote/jobs/software-development/staff-software-engineer-6693119",tags:["Staff","Platform","HealthTech"]},
+ {t:"Senior Software Engineer",c:"WeatherBug",cat:"Engineering",loc:"India",locKey:"India",sal:"Not disclosed",type:"Full-time",date:"2026-11-18",d:"Recognised subject-matter expert applying deep software development experience to WeatherBug's products, with limited oversight. Degree + 7 years, or 9+ years of experience.",url:"https://remotive.com/remote/jobs/software-development/senior-software-engineer-6644169",tags:["Senior","Product Engineering"]},
+ {t:"Software Engineer",c:"System Soft Technologies",cat:"Engineering",loc:"India",locKey:"India",sal:"Not disclosed",type:"Full-time",date:"2026-11-23",d:"Develop, maintain and support cloud-based applications for a pharma client within a highly regulated environment.",url:"https://remotive.com/remote/jobs/software-development/software-engineer-6691384",tags:["Cloud","Pharma","Applications"]},
+ {t:"Software Engineer — Open Source Contributions",c:"Xperteez Technology",cat:"Engineering",loc:"Worldwide",locKey:"Worldwide",sal:"$50–100 / hour",type:"Contract",date:"2026-11-16",d:"Apply your expertise to train next-generation AI systems: build and refine features in open-source codebases using Python, Java, Rust, C++ and TypeScript. Output-based pay, fully remote.",url:"https://remotive.com/remote/jobs/software-development/software-engineer-open-source-contributions-6614751",tags:["Python","Open Source","AI Training"]},
+ // Design
+ {t:"Senior Product Designer",c:"Social Discovery Group",cat:"Design",loc:"Worldwide",locKey:"Worldwide",sal:"Not disclosed",type:"Full-time",date:"2026-11-24",d:"Full-time remote product design role at a global social discovery company, with bonuses up to $5,000 for recommending successful applicants.",url:"https://remotive.com/remote/jobs/design/senior-product-designer-6705642",tags:["Product Design","Senior","UX"]},
+ {t:"Product Designer",c:"Freehand",cat:"Design",loc:"USA & India",locKey:"Europe",sal:"Not disclosed",type:"Full-time",date:"2026-11-20",d:"Design agentic UI for complex B2B spend-management workflows serving personas from CFO to operator. Series A, ~100 people across the US and India, remote & travel-first.",url:"https://remotive.com/remote/jobs/design/product-designer-6674212",tags:["B2B","SaaS","Agentic UI"]},
+ {t:"Senior Product Designer",c:"DTACT",cat:"Design",loc:"Latin America",locKey:"Europe",sal:"€51k – €60k / year",type:"Full-time",date:"2026-11-17",d:"Shape the experience of Fusion, DTACT's core data platform, and help define the design vision for a growing portfolio. Fully remote, internationally distributed team.",url:"https://remotive.com/remote/jobs/design/senior-product-designer-6631673",tags:["Data Platform","Senior","LATAM"]},
+ {t:"Senior Mobile Product Designer",c:"ART2HIRE",cat:"Design",loc:"Europe & Asia",locKey:"Europe",sal:"Not disclosed",type:"Full-time",date:"2026-11-24",d:"Own mobile experiences on iOS and Android — starting with a VPN core app (connection, locations, onboarding, widgets) and expanding to eSIM products. 7 years of mobile design experience.",url:"https://remotive.com/remote/jobs/design/senior-mobile-product-designer-6698739",tags:["Mobile","iOS","Android"]},
+ {t:"UI/UX Designer",c:"Leap Tools",cat:"Design",loc:"Worldwide",locKey:"Worldwide",sal:"$70,000 – $100,000 / year",type:"Full-time",date:"2026-11-28",d:"Join the design team building the world's most advanced solutions for the interior décor industry. Remote-first, work-from-home stipend, work anywhere in the world for up to 3 months.",url:"https://remotive.com/remote/jobs/design/ui-ux-designer-6685836",tags:["UI/UX","Remote-first"]},
+ {t:"Senior Product Designer",c:"Credo AI",cat:"Design",loc:"USA only",locKey:"USA",sal:"$150,000 – $160,000 / year",type:"Full-time",date:"2026-11-10",d:"Help shape the next generation of Credo AI's AI-governance platform. Fully distributed team that meets in person regularly. US 401(k) for US employees.",url:"https://remotive.com/remote/jobs/design/senior-product-designer-6548158",tags:["AI","Senior","Platform"]},
+ {t:"Product Designer (Growth)",c:"Quo",cat:"Design",loc:"USA & Canada",locKey:"USA",sal:"$135,700 – $177,300 / year",type:"Full-time",date:"2026-11-19",d:"Growth product designer for a product-led business phone platform — activation and conversion work for PLG, self-serve motions. 4+ years of product design. Remote-first culture of trust and autonomy.",url:"https://remotive.com/remote/jobs/design/product-designer-6659646",tags:["Growth","PLG","Conversion"]},
+ {t:"Product Designer",c:"FullBloom Careers",cat:"Design",loc:"USA only",locKey:"USA",sal:"$80,000 – $95,000 / year",type:"Full-time",date:"2026-11-25",d:"Shape how educators and students experience CharacterStrong products, from first sketch to testable prototype — using Claude as a core part of the design practice.",url:"https://remotive.com/remote/jobs/design/product-designer-6706291",tags:["EdTech","Prototyping"]},
+ {t:"Senior Product Designer",c:"Accylerate",cat:"Design",loc:"USA only",locKey:"USA",sal:"Not disclosed",type:"Full-time",date:"2026-11-26",d:"Highly skilled, user-centred practitioner designing products and experiences that meet real user needs, working fully remotely within the US.",url:"https://remotive.com/remote/jobs/design/senior-product-designer-6724563",tags:["Senior","UX"]},
+ // Product
+ {t:"Senior Product Manager",c:"Top Employers Institute",cat:"Product",loc:"India",locKey:"India",sal:"Not disclosed",type:"Full-time",date:"2026-11-11",d:"Lead discovery, development and go-to-market strategy for products reinforcing leadership in HR and employer branding. 5+ years of product management, 3+ in new product development.",url:"https://remotive.com/remote/jobs/product/senior-product-manager-6554849",tags:["Strategy","GTM","HR Tech"]},
+ {t:"Associate Product Manager",c:"Sun King",cat:"Product",loc:"India",locKey:"India",sal:"Not disclosed",type:"Full-time",date:"2026-11-09",d:"End-to-end product management in the Digitization & Automation team: requirements, workflow design, testing, stakeholder coordination and rollouts for solar products across Africa and Asia.",url:"https://remotive.com/remote/jobs/product/associate-product-manager-6539732",tags:["Automation","Associate"]},
+ {t:"Senior Product Manager",c:"Oportun",cat:"Product",loc:"India",locKey:"India",sal:"Not disclosed",type:"Full-time",date:"2026-11-18",d:"Customer-focused, analytical Senior PM for the Servicing & Payments team at Oportun (Nasdaq: OPRT), a mission-driven financial services company.",url:"https://remotive.com/remote/jobs/product/senior-product-manager-6644497",tags:["FinTech","Payments","Senior"]},
+ {t:"Product Manager II — Endpoint Security",c:"Trellix",cat:"Product",loc:"India",locKey:"India",sal:"Not disclosed",type:"Full-time",date:"2026-11-16",d:"Lead cross-functional teams to design and deliver secure, scalable endpoint solutions that protect users and infrastructure from evolving cyber threats.",url:"https://remotive.com/remote/jobs/product/product-manager-ii-6618379",tags:["Security","Cybersecurity"]},
+ {t:"AI Product Manager",c:"Freehand",cat:"Product",loc:"USA & India",locKey:"Europe",sal:"Not disclosed",type:"Full-time",date:"2026-11-24",d:"Define and deliver the future of autonomous procure-to-pay workflows. 4–6 years in B2B product management with at least 2 years on early-stage products.",url:"https://remotive.com/remote/jobs/product/ai-product-manager-6699001",tags:["AI","B2B","SaaS"]},
+ {t:"Product Manager",c:"Smartness",cat:"Product",loc:"Worldwide",locKey:"Worldwide",sal:"€45,000 – €65,000 + bonuses",type:"Full-time",date:"2026-11-21",d:"A PM role where you don't arrive with a 12-month roadmap and a backlog to groom — real ownership from discovery. Fully remote working.",url:"https://remotive.com/remote/jobs/product/product-manager-6681610",tags:["Ownership","Discovery"]},
+ {t:"Product Manager — Fiat",c:"Binance",cat:"Product",loc:"Eastern Asia",locKey:"Europe",sal:"Not disclosed",type:"Full-time",date:"2026-11-18",d:"Responsible for fiat product globalisation on the mobile app and developing product strategies aligned with business goals. Remote-first, work-from-home arrangement.",url:"https://remotive.com/remote/jobs/product/product-manager-6643598",tags:["Crypto","Mobile","Fiat"]},
+ {t:"Product Manager",c:"Wave",cat:"Product",loc:"N. America, Africa, W. Europe",locKey:"Europe",sal:"$142,200 – $203,300 / year",type:"Full-time",date:"2026-11-10",d:"Build financial services that just work — no account fees, instantly available — at Wave, now the largest financial institution in Senegal, Côte d'Ivoire and The Gambia. 5+ years PM experience.",url:"https://remotive.com/remote/jobs/product/product-manager-6550095",tags:["FinTech","Mobile Money"]},
+ // Marketing
+ {t:"Growth Marketing Manager",c:"Somewhere",cat:"Marketing",loc:"Worldwide",locKey:"Worldwide",sal:"$2,500 – $3,500 / month",type:"Full-time · Contractor",date:"2026-11-25",d:"Drive inbound lead generation and lifecycle marketing strategy in a flexible, autonomous environment where you see the direct impact of your work.",url:"https://remotive.com/remote/jobs/marketing/growth-marketing-manager-6713237",tags:["Growth","Lead Gen","Lifecycle"]},
+ {t:"Senior Growth Marketing Manager",c:"Tetra Holons",cat:"Marketing",loc:"Worldwide",locKey:"Worldwide",sal:"$24,000 – $42,000 / year",type:"Full-time",date:"2026-11-16",d:"Oversee Luxmery's online growth strategy — expanding the customer base and optimising the user experience. Fully remote with flexible hours and strategic freedom.",url:"https://remotive.com/remote/jobs/marketing/senior-growth-marketing-manager-6615562",tags:["Growth","E-commerce","Senior"]},
+ {t:"Head of Growth & CRM",c:"Revpanda",cat:"Marketing",loc:"Worldwide",locKey:"Worldwide",sal:"Not disclosed",type:"Full-time",date:"2026-11-25",d:"Commercially driven Head of Growth & CRM overseeing marketing across a portfolio of B2B and B2C iGaming businesses. Senior background in CRM / growth leadership required.",url:"https://remotive.com/remote/jobs/marketing/head-of-growth-crm-6718676",tags:["CRM","Leadership","iGaming"]},
+ // Data
+ {t:"Blockchain Reference Data Analyst",c:"Lukka",cat:"Data",loc:"India",locKey:"India",sal:"Not disclosed",type:"Full-time",date:"2026-11-20",d:"Build and maintain the structured reference data that lets Lukka's products identify, classify and interpret blockchain networks, digital assets, tokens and protocols.",url:"https://remotive.com/remote/jobs/data/blockchain-reference-data-analyst-6671633",tags:["Blockchain","Crypto","Data Quality"]},
+ {t:"Workday Data Analyst",c:"Danaher Corporation",cat:"Data",loc:"India",locKey:"India",sal:"Not disclosed",type:"Full-time",date:"2026-11-13",d:"Keep Danaher's workforce record accurate, secure and audit-ready — the trusted associate data every HR service and automation depends on.",url:"https://remotive.com/remote/jobs/data/workday-data-analyst-6593355",tags:["Workday","HR Data"]},
+ {t:"Senior Data Analyst",c:"Christie Digital Systems",cat:"Data",loc:"India",locKey:"India",sal:"Not disclosed",type:"Full-time",date:"2026-11-06",d:"Senior Data Analyst role joining Christie Digital's team in India, turning data into reporting and insight for a global projection and display technology company.",url:"https://remotive.com/remote/jobs/data/senior-data-analyst-6512265",tags:["Senior","Reporting"]},
+ {t:"Data Analyst",c:"Arise",cat:"Data",loc:"India",locKey:"India",sal:"Not disclosed",type:"Full-time",date:"2026-11-11",d:"Skilled, detail-oriented Data Analyst optimising strategy through accurate, insightful reporting and analysis.",url:"https://remotive.com/remote/jobs/data/data-analyst-6564160",tags:["Reporting","Analysis"]},
+ {t:"Data Analyst — OneSource",c:"PerkinElmer",cat:"Data",loc:"India",locKey:"India",sal:"Not disclosed",type:"Full-time",date:"2026-11-24",d:"Ensure customer and PerkinElmer data is complete, accurate and accessible as part of the OneSource team at a global life-sciences company.",url:"https://remotive.com/remote/jobs/data/data-analyst-6702053",tags:["Data Quality","Life Sciences"]},
+ // Support
+ {t:"Customer Support Agent — Orders Team",c:"AutoDS",cat:"Support",loc:"Worldwide",locKey:"Worldwide",sal:"Not disclosed",type:"Full-time · Contractor",date:"2026-11-26",d:"Customer-oriented, analytical and tech-savvy support agent for the Orders Support team at AutoDS (recently acquired by Fiverr), revolutionising eCommerce tools for sellers globally.",url:"https://remotive.com/remote/jobs/customer-service/customer-support-agent-6732409",tags:["Support","eCommerce","Orders"]},
+ {t:"Customer Support",c:"Outsourcey",cat:"Support",loc:"Worldwide",locKey:"Worldwide",sal:"Not disclosed",type:"Full-time",date:"2026-11-27",d:"Join Outsourcey's mission to revolutionise global talent expansion, connecting businesses with dedicated full-time teams. Min. 2.5 years of proven customer support experience.",url:"https://remotive.com/remote/jobs/customer-service/customer-support-6739192",tags:["Support","Full-time"]},
+ {t:"Customer Support Specialist — Live Chat",c:"Albit Kinetics",cat:"Support",loc:"Worldwide",locKey:"Worldwide",sal:"$28 – $31 / hour",type:"Full-time",date:"2026-11-26",d:"Fully remote Live Chat Support Specialist role for someone who thrives in a fast-paced, customer-focused environment and enjoys solving problems with a human touch.",url:"https://remotive.com/remote/jobs/customer-service/customer-support-specialist-6727545",tags:["Live Chat","Support"]}
+];
+JOBS.forEach(function(j,i){ j.id=i; });
+
+var COLORS=["#0e7a5f","#2563eb","#b45309","#7c3aed","#be3455","#0f766e","#9333ea","#c2410c","#0369a1","#15803d"];
+function colorFor(name){var h=0;for(var i=0;i<name.length;i++){h=(h*31+name.charCodeAt(i))>>>0}return COLORS[h%COLORS.length]}
+function initials(name){return name.split(/\s+/).map(function(w){return w[0]}).join("").slice(0,2).toUpperCase()}
+function fmtDate(iso){var d=new Date(iso+"T00:00:00");return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+
+var state={q:"",cat:"All",loc:"all",sort:"new",savedOnly:false};
+var saved={};
+
+var CATS=["All","Engineering","Design","Product","Marketing","Data","Support"];
+var pills=document.getElementById("catPills");
+CATS.forEach(function(cat){
+  var n = cat==="All" ? JOBS.length : JOBS.filter(function(j){return j.cat===cat}).length;
+  var b=document.createElement("button");
+  b.type="button"; b.className="pill"; b.textContent=cat+" · "+n;
+  b.setAttribute("aria-pressed", cat==="All" ? "true":"false");
+  b.addEventListener("click",function(){ state.cat=cat; syncPills(); render(); });
+  b.dataset.cat=cat; pills.appendChild(b);
+});
+function syncPills(){ Array.prototype.forEach.call(pills.children,function(b){ b.setAttribute("aria-pressed", b.dataset.cat===state.cat ? "true":"false"); }); }
+
+var grid=document.getElementById("grid");
+var countEl=document.getElementById("resultCount");
+var titleEl=document.getElementById("resultTitle");
+
+function matches(j){
+  if(state.cat!=="All" && j.cat!==state.cat) return false;
+  if(state.loc!=="all" && j.locKey!==state.loc) return false;
+  if(state.savedOnly && !saved[j.id]) return false;
+  if(state.q){
+    var hay=(j.t+" "+j.c+" "+j.cat+" "+j.loc+" "+j.d+" "+j.tags.join(" ")).toLowerCase();
+    var terms=state.q.toLowerCase().split(/\s+/).filter(Boolean);
+    for(var i=0;i<terms.length;i++){ if(hay.indexOf(terms[i])===-1) return false; }
+  }
+  return true;
+}
+
+function render(){
+  var list=JOBS.filter(matches);
+  if(state.sort==="new") list.sort(function(a,b){return b.date.localeCompare(a.date)});
+  if(state.sort==="az") list.sort(function(a,b){return a.c.localeCompare(b.c)});
+  titleEl.textContent = state.cat==="All" ? "All remote jobs" : state.cat+" jobs";
+  countEl.textContent = list.length+" of "+JOBS.length+" jobs"+(state.q? ' for “'+state.q+'”' : "")+(state.loc!=="all" ? " · "+state.loc : "");
+  document.getElementById("statJobs").textContent = JOBS.length;
+  if(!list.length){
+    grid.innerHTML='<div class="empty"><b>No jobs match that search</b>Try a shorter word — for example “designer”, “analyst” or “support” — or clear the filters.<br><button type="button" id="clearBtn">Clear search &amp; filters</button></div>';
+    document.getElementById("clearBtn").addEventListener("click",function(){
+      state={q:"",cat:"All",loc:"all",sort:"new",savedOnly:false};
+      document.getElementById("q").value=""; document.getElementById("locSel").value="all";
+      document.getElementById("sortSel").value="new"; document.getElementById("savedSel").value="all";
+      syncPills(); render();
+    });
+    return;
+  }
+  grid.innerHTML=list.map(function(j){
+    var isSaved=!!saved[j.id];
+    return '<article class="card">'
+      +'<div class="card-head"><div class="avatar" style="background:'+colorFor(j.c)+'" aria-hidden="true">'+esc(initials(j.c))+'</div>'
+      +'<div><h3>'+esc(j.t)+'</h3><div class="company">'+esc(j.c)+' · '+esc(j.type)+'</div></div>'
+      +'<button type="button" class="save" data-save="'+j.id+'" aria-pressed="'+isSaved+'" aria-label="Save '+esc(j.t)+' at '+esc(j.c)+'" title="Save for this session">'+(isSaved?"★":"☆")+'</button></div>'
+      +'<div class="meta"><span class="tag loc">📍 '+esc(j.loc)+'</span><span class="tag">'+esc(j.cat)+'</span>'
+      +(j.sal!=="Not disclosed" ? '<span class="tag sal">'+esc(j.sal)+'</span>' : '<span class="tag">Salary not disclosed</span>')
+      + j.tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join("") +'</div>'
+      +'<p class="desc">'+esc(j.d)+'</p>'
+      +'<div class="card-foot"><span class="posted">Posted '+fmtDate(j.date)+'</span><a class="apply" href="'+j.url+'" target="_blank" rel="noopener">Apply →</a></div>'
+      +'</article>';
+  }).join("");
+  Array.prototype.forEach.call(grid.querySelectorAll("[data-save]"),function(btn){
+    btn.addEventListener("click",function(){
+      var id=btn.getAttribute("data-save");
+      saved[id]=!saved[id]; if(!saved[id]) delete saved[id];
+      render();
+    });
+  });
+}
+
+document.getElementById("searchForm").addEventListener("submit",function(e){ e.preventDefault(); state.q=document.getElementById("q").value.trim(); render(); document.getElementById("grid").scrollIntoView({behavior:"smooth",block:"start"}); });
+document.getElementById("q").addEventListener("input",function(e){ state.q=e.target.value.trim(); render(); });
+document.getElementById("locSel").addEventListener("change",function(e){ state.loc=e.target.value; render(); });
+document.getElementById("sortSel").addEventListener("change",function(e){ state.sort=e.target.value; render(); });
+document.getElementById("savedSel").addEventListener("change",function(e){ state.savedOnly=e.target.value==="saved"; render(); });
+Array.prototype.forEach.call(document.querySelectorAll("[data-q]"),function(b){
+  b.addEventListener("click",function(){ document.getElementById("q").value=b.getAttribute("data-q"); state.q=b.getAttribute("data-q"); render(); });
+});
+render();
+</script>
+</body>
+</html>
